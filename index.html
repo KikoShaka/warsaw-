@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Warsaw – План (петък, 27.02.2026)</title>
+
+  <!-- iOS / iPhone "Add to Home Screen" friendly -->
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Warsaw Plan" />
+
+  <style>
+    :root{
+      --bg:#0b0d12;
+      --card:#111827;
+      --card2:#0f172a;
+      --text:#e9eef7;
+      --muted:rgba(233,238,247,.78);
+      --line:#223055;
+      --accent:#9cc2ff;
+      --good:#5eead4;
+      --warn:#fbbf24;
+      --danger:#fb7185;
+
+      --r:16px;
+      --shadow: 0 10px 28px rgba(0,0,0,.35);
+      --tap: 48px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 700px at 10% -10%, rgba(156,194,255,.18), transparent 55%),
+                  radial-gradient(900px 600px at 110% 10%, rgba(94,234,212,.12), transparent 50%),
+                  var(--bg);
+      color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+
+    /* Safe area padding for iPhone notches */
+    .safe-top{height: env(safe-area-inset-top);}
+    .safe-bottom{height: env(safe-area-inset-bottom);}
+
+    .wrap{
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 14px calc(86px + env(safe-area-inset-bottom));
+    }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11,13,18,.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(34,48,85,.55);
+    }
+    .head-inner{
+      max-width: 900px;
+      margin:0 auto;
+      padding: 10px 14px 12px;
+    }
+
+    h1{
+      font-size: clamp(18px, 2.2vw, 22px);
+      margin: 6px 0 6px;
+      letter-spacing: .2px;
+    }
+    .sub{
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+      margin: 0 0 10px;
+    }
+
+    .topbar{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .chips{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(34,48,85,.8);
+      background: rgba(17,24,39,.55);
+      color: var(--text);
+      font-size: 13px;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .chip b{color:var(--accent)}
+    .chip select{
+      appearance:none;
+      -webkit-appearance:none;
+      border:none;
+      background: transparent;
+      color: var(--text);
+      font-weight:700;
+      outline:none;
+      font-size: 13px;
+      padding-right: 18px;
+      cursor:pointer;
+    }
+    .chip .caret{
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid rgba(233,238,247,.7);
+      margin-left: -12px;
+      pointer-events:none;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height: var(--tap);
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(34,48,85,.9);
+      background: rgba(22,33,58,.75);
+      color: var(--text);
+      text-decoration:none;
+      font-weight: 800;
+      letter-spacing: .2px;
+      box-shadow: 0 1px 0 rgba(255,255,255,.04) inset;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active{transform: scale(.99)}
+    .btn.primary{
+      border-color: rgba(156,194,255,.9);
+      background: linear-gradient(180deg, rgba(156,194,255,.22), rgba(22,33,58,.75));
+    }
+    .btn.ghost{
+      background: rgba(17,24,39,.55);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(17,24,39,.92), rgba(15,23,42,.88));
+      border: 1px solid rgba(34,48,85,.75);
+      border-radius: var(--r);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .row{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .time{
+      font-weight: 900;
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing:.4px;
+    }
+    .title{
+      font-size: 17px;
+      font-weight: 900;
+      margin: 6px 0 6px;
+      line-height: 1.2;
+    }
+    .meta{
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+      margin-top: 6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+    .actions .btn{flex: 1 1 140px}
+
+    details{
+      margin-top: 10px;
+      border-top: 1px solid rgba(34,48,85,.45);
+      padding-top: 10px;
+    }
+    summary{
+      cursor:pointer;
+      color: rgba(233,238,247,.9);
+      font-weight: 800;
+      list-style: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    summary::-webkit-details-marker{display:none}
+    summary .hint{
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+      margin-left: 6px;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      border: 1px solid rgba(34,48,85,.8);
+      background: rgba(17,24,39,.6);
+      color: rgba(233,238,247,.92);
+    }
+    .tag.now{border-color: rgba(94,234,212,.9); color: var(--good)}
+    .tag.next{border-color: rgba(156,194,255,.9); color: var(--accent)}
+    .tag.done{border-color: rgba(148,163,184,.35); color: rgba(233,238,247,.55)}
+
+    /* Bottom sticky nav for one-handed iPhone use */
+    .dock{
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(11,13,18,.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(34,48,85,.55);
+      z-index: 60;
+    }
+    .dock-inner{
+      max-width: 900px;
+      margin: 0 auto;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .dock .btn{flex:1}
+    .dock .btn.small{flex:0 0 auto; min-width: var(--tap); padding: 12px 12px;}
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{scroll-behavior:auto !important}
+      .btn:active{transform:none}
+    }
+
+    /* Small helper */
+    .muted{color: var(--muted)}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+    .spacer{height:10px}
+  </style>
+</head>
+
+<body>
+  <div class="safe-top"></div>
+
+  <header>
+    <div class="head-inner">
+      <div class="topbar">
+        <div>
+          <h1>Варшава – план (петък, 27.02.2026)</h1>
+          <div class="sub" id="subtitle">
+            Старт <b>08:00</b> • Панорама цел: <b>16:45–17:35</b> (залез ~17:11) • Пеша + градски транспорт.
+          </div>
+          <div class="sub">
+            Base: <b id="homeLabel"></b>
+          </div>
+        </div>
+
+        <div class="chips">
+          <div class="chip" title="Най-добре работи на iPhone: Apple Maps. Ако държиш на Google — избери Google.">
+            Карти:
+            <select id="provider">
+              <option value="apple">Apple</option>
+              <option value="google" selected>Google</option>
+            </select>
+            <span class="caret"></span>
+          </div>
+          <a class="btn ghost" id="shareBtn" href="#" role="button">Share</a>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:10px;">
+        <a class="btn primary" id="startBtn" href="#">Start day</a>
+        <a class="btn" id="routeBtn" href="#">Full route</a>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="sub">
+        <span class="mono">Tip:</span> Safari → Share → <b>Add to Home Screen</b> (става като ап).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="cards" class="grid"></div>
+
+    <div class="card">
+      <div class="title">Бърз Plan B (ако вали / духа гадно)</div>
+      <div class="meta">
+        • Ако панорамата е зле: прескочи и я направи в следващ ясен ден.<br/>
+        • Ако Zamek Królewski е с опашки: остани повече в Стария град + прехвърли интериора за друг ден.<br/>
+        • Ако реката е студено: приключваш с барове по Nowy Świat (по-топло, пак атмосферно).
+      </div>
+    </div>
+
+    <div class="small muted" style="text-align:center;margin:16px 0 0;">
+      Built for iPhone • големи бутони • one-hand dock • директни линкове към карти
+    </div>
+  </main>
+
+  <div class="dock">
+    <div class="dock-inner">
+      <a class="btn small ghost" id="prevBtn" href="#" aria-label="Prev">◀︎</a>
+      <a class="btn primary" id="nextBtn" href="#">Next stop</a>
+      <a class="btn small ghost" id="nowBtn" href="#" aria-label="Now">⏱</a>
+    </div>
+  </div>
+
+  <script>
+    // ====== BASE / HOME (updated as you asked) ======
+    const HOME_LABEL = "Topy Handel Sp. z o.o.";
+    // Using just the name works fine in Maps (it will resolve to the right place).
+    // If you want it even more precise, append ", Warsaw" or full address.
+    const HOME_QUERY = "Topy Handel Sp. z o.o.";
+
+    document.getElementById("homeLabel").textContent = HOME_LABEL;
+
+    // ====== Itinerary data ======
+    const STOPS = [
+      {
+        id: "breakfast",
+        start: "08:00", end: "08:40",
+        title: "Закуска: Ministerstwo Kawy",
+        note: "Купи/валидирай 72h билет (ако ще го ползваш и следващите дни).",
+        searchQuery: "Ministerstwo Kawy Marszałkowska 27/35 Warszawa",
+      },
+      {
+        id: "walk-royal-route",
+        start: "08:40", end: "09:25",
+        title: "Пеш по Royal Route към Стария град",
+        note: "2–3 бързи кадъра по Nowy Świat / Krakowskie Przedmieście.",
+        directions: { origin: "Ministerstwo Kawy Warszawa", destination: "Rynek Starego Miasta Warszawa", mode: "walking" }
+      },
+      {
+        id: "old-town",
+        start: "09:25", end: "10:10",
+        title: "Stare Miasto – снимки без тълпи",
+        note: "Rynek + улички + Барбакан.",
+        quick: [
+          { label:"Old Town", query:"Rynek Starego Miasta Warszawa" },
+          { label:"Barbakan", query:"Barbakan Warszawa" }
+        ]
+      },
+      {
+        id: "castle",
+        start: "10:10", end: "11:40",
+        title: "Royal Castle (Zamek Królewski) – интериор",
+        note: "Ако има опашки → остави интериора за друг ден и не чупи графика.",
+        searchQuery: "Zamek Królewski w Warszawie",
+        directions: { origin: "Rynek Starego Miasta Warszawa", destination: "Zamek Królewski w Warszawie", mode: "walking" }
+      },
+      {
+        id: "gardens",
+        start: "11:40", end: "12:10",
+        title: "Кралските градини + бързи кадри към Висла",
+        note: "Ако градините са затворени → директно към реката за 10–15 мин.",
+        quick: [
+          { label:"Castle Gardens", query:"Ogrody Zamkowe Warszawa" },
+          { label:"Vistula Boulevards", query:"Bulwary Wiślane Warszawa" }
+        ]
+      },
+      {
+        id: "lunch",
+        start: "12:10", end: "13:15",
+        title: "Обяд: Bar Bambino (milk bar)",
+        note: "Вземи: супа + pierogi/котлет + компот. Бързо, local vibe.",
+        searchQuery: "Bar Bambino Hoża 19 Warszawa",
+        directions: { origin: "Zamek Królewski w Warszawie", destination: "Bar Bambino Warszawa", mode: "walking" }
+      },
+      {
+        id: "uprising",
+        start: "13:45", end: "16:15",
+        title: "Warsaw Uprising Museum",
+        note: "Не гледай всяко видео докрай – пази време за залеза.",
+        searchQuery: "Warsaw Uprising Museum",
+        directions: { origin: "Bar Bambino Warszawa", destination: "Warsaw Uprising Museum", mode: "transit" },
+        details: "Ако е твърде претъпкано → замяна: POLIN Museum."
+      },
+      {
+        id: "terrace",
+        start: "16:45", end: "17:35",
+        title: "Panorama: Palace of Culture & Science (Viewing Terrace)",
+        note: "Целта е да си горе преди залез. Ако е гадно време → премести за следващ ясен ден.",
+        searchQuery: "Pałac Kultury i Nauki taras widokowy",
+        directions: { origin: "Warsaw Uprising Museum", destination: "Pałac Kultury i Nauki Warszawa", mode: "transit" }
+      },
+      {
+        id: "dinner",
+        start: "18:10", end: "19:45",
+        title: "Вечеря: Hala Koszyki",
+        note: "Тук печелиш атмосфера + избор (особено ако сте група).",
+        searchQuery: "Hala Koszyki",
+        directions: { origin: "Pałac Kultury i Nauki Warszawa", destination: "Hala Koszyki", mode: "walking" }
+      },
+      {
+        id: "river-night",
+        start: "19:45", end: "22:30",
+        title: "Вечер: Bulwary Wiślane (Висла) + обратно към центъра",
+        note: "Ако е студ/дъжд → барове по Nowy Świat и приключваш.",
+        searchQuery: "Bulwary Wiślane Warszawa",
+        directions: { origin: "Hala Koszyki", destination: "Bulwary Wiślane Warszawa", mode: "transit" }
+      }
+    ];
+
+    // ====== Map URL builders ======
+    function enc(s){ return encodeURIComponent(s); }
+
+    function appleSearch(q){
+      return `https://maps.apple.com/?q=${enc(q)}`;
+    }
+    function appleDir(o,d,mode){
+      const dirflg = mode === "walking" ? "w" : (mode === "transit" ? "r" : "d");
+      return `https://maps.apple.com/?saddr=${enc(o)}&daddr=${enc(d)}&dirflg=${dirflg}`;
+    }
+
+    function googleWebSearch(q){
+      return `https://www.google.com/maps/search/?api=1&query=${enc(q)}`;
+    }
+    function googleWebDir(o,d,mode){
+      return `https://www.google.com/maps/dir/?api=1&origin=${enc(o)}&destination=${enc(d)}&travelmode=${enc(mode)}`;
+    }
+
+    // Google Maps iOS app scheme (best-effort). If it fails, fallback to web.
+    function googleAppSearch(q){
+      return `comgooglemaps://?q=${enc(q)}`;
+    }
+    function googleAppDir(o,d,mode){
+      return `comgooglemaps://?saddr=${enc(o)}&daddr=${enc(d)}&directionsmode=${enc(mode)}`;
+    }
+
+    function getProvider(){
+      return document.getElementById("provider").value;
+    }
+
+    function buildSearchLink(q){
+      const p = getProvider();
+      if(p === "apple") return { web: appleSearch(q) };
+      return { app: googleAppSearch(q), web: googleWebSearch(q) };
+    }
+
+    function buildDirLink(o,d,mode){
+      const p = getProvider();
+      if(p === "apple") return { web: appleDir(o,d,mode) };
+      return { app: googleAppDir(o,d,mode), web: googleWebDir(o,d,mode) };
+    }
+
+    function openSmart(linkObj){
+      if(linkObj.app){
+        window.location.href = linkObj.app;
+        setTimeout(() => { window.open(linkObj.web, "_blank"); }, 650);
+      }else{
+        window.open(linkObj.web, "_blank");
+      }
+    }
+
+    // ====== Time helpers (to highlight NOW/NEXT) ======
+    function hhmmToMinutes(hhmm){
+      const [h,m] = hhmm.split(":").map(Number);
+      return h*60 + m;
+    }
+    function nowMinutes(){
+      const d = new Date();
+      return d.getHours()*60 + d.getMinutes();
+    }
+    function getStatusForStop(stop, nm){
+      const s = hhmmToMinutes(stop.start);
+      const e = hhmmToMinutes(stop.end);
+      if(nm >= s && nm <= e) return "now";
+      if(nm < s) return "next";
+      return "done";
+    }
+
+    // ====== Render cards ======
+    const cardsEl = document.getElementById("cards");
+    let currentIndex = 0;
+
+    function cardHTML(stop, idx, status){
+      const tag =
+        status === "now" ? `<span class="tag now">NOW</span>` :
+        status === "next" ? `<span class="tag next">NEXT</span>` :
+        `<span class="tag done">DONE</span>`;
+
+      let buttons = "";
+
+      if(stop.searchQuery){
+        buttons += `<a class="btn" href="#" data-action="search" data-q="${enc(stop.searchQuery)}">Open place</a>`;
+      }
+
+      if(stop.directions){
+        const {origin, destination, mode} = stop.directions;
+        buttons += `<a class="btn primary" href="#" data-action="dir" data-o="${enc(origin)}" data-d="${enc(destination)}" data-m="${enc(mode)}">Directions</a>`;
+      }
+
+      if(stop.quick?.length){
+        const quickBtns = stop.quick.map(q =>
+          `<a class="btn" href="#" data-action="search" data-q="${enc(q.query)}">${q.label}</a>`
+        ).join("");
+        buttons += quickBtns;
+      }
+
+      const details = stop.details ? `
+        <details>
+          <summary>Детайли <span class="hint">(tap)</span></summary>
+          <div class="meta">${stop.details}</div>
+        </details>` : "";
+
+      return `
+        <section class="card" id="stop-${stop.id}" data-idx="${idx}">
+          <div class="row">
+            <div>
+              <div class="time">${stop.start}–${stop.end}</div>
+              <div class="title">${stop.title}</div>
+            </div>
+            <div>${tag}</div>
+          </div>
+          <div class="meta">${stop.note ?? ""}</div>
+          <div class="actions">${buttons}</div>
+          ${details}
+        </section>
+      `;
+    }
+
+    function render(){
+      const nm = nowMinutes();
+      cardsEl.innerHTML = STOPS.map((s,i) => {
+        const status = getStatusForStop(s, nm);
+        return cardHTML(s, i, status);
+      }).join("");
+
+      const firstNext = STOPS.findIndex(s => getStatusForStop(s, nm) === "next");
+      currentIndex = firstNext !== -1 ? firstNext : Math.max(0, STOPS.length - 1);
+
+      attachHandlers();
+      updateDock();
+    }
+
+    function attachHandlers(){
+      cardsEl.querySelectorAll("[data-action]").forEach(el => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          const act = el.getAttribute("data-action");
+          if(act === "search"){
+            const q = decodeURIComponent(el.getAttribute("data-q"));
+            openSmart(buildSearchLink(q));
+          }
+          if(act === "dir"){
+            const o = decodeURIComponent(el.getAttribute("data-o"));
+            const d = decodeURIComponent(el.getAttribute("data-d"));
+            const m = decodeURIComponent(el.getAttribute("data-m"));
+            openSmart(buildDirLink(o,d,m));
+          }
+        });
+      });
+    }
+
+    // ====== Dock controls ======
+    const nextBtn = document.getElementById("nextBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nowBtn  = document.getElementById("nowBtn");
+
+    function scrollToIndex(i){
+      currentIndex = Math.min(Math.max(i, 0), STOPS.length - 1);
+      const stop = STOPS[currentIndex];
+      const el = document.getElementById(`stop-${stop.id}`);
+      if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+      updateDock();
+    }
+
+    function updateDock(){
+      const stop = STOPS[currentIndex];
+      nextBtn.textContent = `Next: ${stop.start} • ${stop.title.split("–")[0].trim()}`;
+    }
+
+    nextBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      scrollToIndex(currentIndex);
+      setTimeout(() => {
+        scrollToIndex(Math.min(currentIndex + 1, STOPS.length - 1));
+      }, 180);
+    });
+
+    prevBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      scrollToIndex(currentIndex - 1);
+    });
+
+    nowBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      render();
+      scrollToIndex(currentIndex);
+    });
+
+    // ====== Top buttons ======
+    const startBtn = document.getElementById("startBtn");
+    const routeBtn = document.getElementById("routeBtn");
+
+    function buildFullRouteLink(){
+      const p = getProvider();
+      const points = [
+        HOME_QUERY,
+        "Ministerstwo Kawy Marszałkowska 27/35 Warszawa",
+        "Rynek Starego Miasta Warszawa",
+        "Zamek Królewski w Warszawie",
+        "Bar Bambino Warszawa",
+        "Warsaw Uprising Museum",
+        "Pałac Kultury i Nauki Warszawa",
+        "Hala Koszyki",
+        "Bulwary Wiślane Warszawa"
+      ];
+
+      if(p === "apple"){
+        return { web: appleDir(points[0], points[1], "walking") };
+      }
+
+      const origin = points[0];
+      const destination = points[points.length - 1];
+      const waypoints = points.slice(1, -1).join("|");
+      const web = `https://www.google.com/maps/dir/?api=1&origin=${enc(origin)}&destination=${enc(destination)}&travelmode=transit&waypoints=${enc(waypoints)}`;
+      const app = `comgooglemaps://?saddr=${enc(origin)}&daddr=${enc(destination)}&directionsmode=transit&waypoints=${enc(waypoints)}`;
+      return { app, web };
+    }
+
+    startBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openSmart(buildDirLink(HOME_QUERY, "Ministerstwo Kawy Marszałkowska 27/35 Warszawa", "walking"));
+    });
+
+    routeBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openSmart(buildFullRouteLink());
+    });
+
+    // ====== Share ======
+    document.getElementById("shareBtn").addEventListener("click", async (e) => {
+      e.preventDefault();
+      const url = window.location.href;
+      const text = "Warsaw Day Plan (Fri 27.02.2026)";
+      try{
+        if(navigator.share){
+          await navigator.share({ title: document.title, text, url });
+        }else{
+          await navigator.clipboard.writeText(url);
+          alert("Линкът е копиран.");
+        }
+      }catch(_){}
+    });
+
+    document.getElementById("provider").addEventListener("change", () => {
+      render();
+    });
+
+    render();
+    setInterval(() => render(), 120000);
+  </script>
+
+  <div class="safe-bottom"></div>
+</body>
+</html>
